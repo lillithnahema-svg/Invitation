@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на Юбилей | 04.01.2027</title>
+    
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключение элегантных шрифтов с поддержкой кириллицы -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Конфигурация цветов и шрифтов Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#1A0307',
+                            900: '#2B060C',
+                            800: '#4A0E17',
+                            700: '#631420',
+                            600: '#7D1B2A',
+                        },
+                        gold: {
+                            100: '#FBF5DF',
+                            200: '#F3E5AB',
+                            300: '#E6C775',
+                            400: '#D4AF37',
+                            500: '#B59024',
+                            600: '#8C6D16',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Дополнительные стили для роскошных градиентов, анимации створок и золотого тиснения -->
+    <style>
+        body {
+            background-color: #1A0307;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(107, 8, 20, 0.55) 0%, rgba(26, 3, 7, 0.98) 85%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.025) 0px, rgba(212, 175, 55, 0.025) 1px, transparent 1px, transparent 12px);
+            color: #F3E5AB;
+            overflow-x: hidden;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        /* Золотой градиентный текст с эффектом тиснения */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #FBF5DF 0%, #D4AF37 35%, #F3E5AB 50%, #AA771C 80%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 12px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Золотая металлическая рамка и тень */
+        .gold-border-card {
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.75),
+                inset 0 0 30px rgba(212, 175, 55, 0.08);
+            background: linear-gradient(160deg, rgba(74, 4, 4, 0.88) 0%, rgba(43, 1, 1, 0.96) 100%);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Анимация пульсирующего золотого сияния */
+        @keyframes pulseGold {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.35), inset 0 0 10px rgba(212, 175, 55, 0.2);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 0 28px rgba(212, 175, 55, 0.65), inset 0 0 15px rgba(212, 175, 55, 0.4);
+            }
+        }
+
+        .animate-pulse-gold {
+            animation: pulseGold 3s infinite ease-in-out;
+        }
+
+        /* Анимация вращения декоративного кольца печати */
+        @keyframes slowRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-slow-spin {
+            animation: slowRotate 45s linear infinite;
+        }
+
+        /* ===================================================================== */
+        /* СТИЛИ И 3D-АНИМАЦИЯ КОНВЕРТА                                          */
+        /* ===================================================================== */
+        .envelope-wrapper {
+            perspective: 1600px;
+        }
+
+        .envelope-body {
+            background: linear-gradient(145deg, #4A0404 0%, #2B0101 100%);
+            box-shadow: 
+                0 28px 65px rgba(0, 0, 0, 0.85),
+                0 0 0 1px rgba(212, 175, 55, 0.55),
+                inset 0 0 40px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Внутренняя выезжающая карточка приглашения */
+        .envelope-letter {
+            transform: translateY(0) scale(0.94);
+            opacity: 0;
+            transition: transform 1s cubic-bezier(0.34, 1.45, 0.64, 1) 0.45s, opacity 0.45s ease 0.4s;
+        }
+
+        .envelope-opened .envelope-letter {
+            transform: translateY(-105px) scale(1);
+            opacity: 1;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-opened .envelope-letter {
+                transform: translateY(-125px) scale(1);
+            }
+        }
+
+        /* Верхний треугольный клапан конверта */
+        .envelope-flap {
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 25;
+        }
+
+        .envelope-opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        /* Сургучная печать и текст на конверте при открытии */
+        .envelope-seal-group {
+            transition: opacity 0.35s ease, transform 0.45s ease;
+        }
+
+        .envelope-opened .envelope-seal-group {
+            opacity: 0;
+            transform: scale(0.82);
+            pointer-events: none;
+        }
+
+        /* Плавные переходы между экранами */
+        .screen-section {
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .screen-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px) scale(0.98);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            visibility: hidden;
+        }
+        .screen-active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            position: relative;
+            visibility: visible;
+        }
+
+        /* Золотая вспышка при открытии */
+        @keyframes flashGold {
+            0% { opacity: 0; }
+            40% { opacity: 0.75; }
+            100% { opacity: 0; }
+        }
+        .gold-flash-active {
+            animation: flashGold 1.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400 selection:text-burgundy-950 flex flex-col justify-between min-h-screen relative">
+
+    <!-- Фоновый Canvas с плавающими золотыми искрами -->
+    <canvas id="sparkleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Золотая вспышка при открытии приглашения -->
+    <div id="goldFlashOverlay" class="fixed inset-0 pointer-events-none z-50 opacity-0 bg-[radial-gradient(circle,rgba(251,245,223,0.95)_0%,rgba(212,175,55,0.4)_45%,transparent_80%)]"></div>
+
+    <!-- Верхняя деликатная навигация (появляется после открытия конверта) -->
+    <header id="topNav" class="relative z-30 w-full max-w-4xl mx-auto px-4 pt-4 sm:pt-6 opacity-0 pointer-events-none transition-opacity duration-700">
+        <nav class="flex items-center justify-center gap-2 sm:gap-6 py-2 px-4 rounded-full bg-burgundy-900/80 border border-gold-400/30 backdrop-blur-md shadow-lg">
+            <button onclick="resetAndGoToCover()" id="nav-btn-1" class="nav-pill text-xs sm:text-sm tracking-wider uppercase px-3 py-1.5 rounded-full transition-all text-gold-200/70 hover:text-gold-100">
+                Конверт
+            </button>
+            <span class="text-gold-400/40 text-xs">✦</span>
+            <button onclick="goToScreen(2)" id="nav-btn-2" class="nav-pill text-xs sm:text-sm tracking-wider uppercase px-3 py-1.5 rounded-full transition-all text-gold-200/70 hover:text-gold-100">
+                Приглашение
+            </button>
+            <span class="text-gold-400/40 text-xs">✦</span>
+            <button onclick="goToScreen(3)" id="nav-btn-3" class="nav-pill text-xs sm:text-sm tracking-wider uppercase px-3 py-1.5 rounded-full transition-all text-gold-200/70 hover:text-gold-100">
+                Таймер
+            </button>
+        </nav>
+    </header>
+
+    <!-- Основной контейнер с 3 экранами -->
+    <main class="relative z-10 flex-grow flex items-center justify-center w-full max-w-4xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- ===================================================================== -->
+        <!-- ЭКРАН 1: ТИТУЛЬНЫЙ ЛИСТ (КОНВЕРТ С ПРИГЛАШЕНИЕМ НА ЮБИЛЕЙ)            -->
+        <!-- ===================================================================== -->
+        <section id="screen-1" class="screen-section screen-active w-full max-w-xl mx-auto pt-12 sm:pt-16">
+            <div class="envelope-wrapper w-full">
+                <div id="invitationEnvelope" onclick="openInvitation()" role="button" tabindex="0" aria-label="Нажмите, чтобы открыть конверт"
+                     class="envelope-body relative w-full h-[350px] sm:h-[410px] rounded-2xl cursor-pointer group transition-transform duration-500 hover:scale-[1.015] select-none">
+                    
+                    <!-- Внутренняя бархатная подкладка конверта -->
+                    <div class="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_top,#1A0307_0%,#2B0101_100%)] overflow-hidden">
+                        <div class="absolute inset-2 border border-gold-400/20 rounded-xl"></div>
+                    </div>
+
+                    <!-- Выдвигающаяся золотисто-бордовая карточка приглашения внутри конверта -->
+                    <div class="envelope-letter absolute inset-x-4 sm:inset-x-8 top-4 bottom-4 rounded-xl bg-gradient-to-b from-[#5E0914] via-[#4A0404] to-[#2B0101] border-2 border-gold-400 shadow-[0_15px_35px_rgba(0,0,0,0.85)] p-5 sm:p-6 flex flex-col items-center justify-start text-center z-10 pointer-events-none">
+                        <div class="w-full h-full border border-gold-400/40 rounded-lg p-3 sm:p-4 flex flex-col items-center">
+                            <span class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-gold-300">Торжественный вечер</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold gold-foil-text mt-1">Приглашение на Юбилей</h3>
+                            <div class="flex items-center gap-2 my-2">
+                                <span class="h-px w-8 bg-gold-400/60"></span>
+                                <span class="text-gold-400 text-xs">✦</span>
+                                <span class="h-px w-8 bg-gold-400/60"></span>
+                            </div>
+                            <p class="font-serif italic text-gold-100 text-sm sm:text-base">04 января 2027 • 17:00</p>
+                            <p class="text-[11px] sm:text-xs text-gold-200/80 mt-0.5">Ресторан «Аврора», зал «Божественный»</p>
+                        </div>
+                    </div>
+
+                    <!-- Боковые и нижний клапаны конверта (SVG с золотой окантовкой и узорами) -->
+                    <svg class="absolute inset-0 w-full h-full rounded-2xl z-20 pointer-events-none drop-shadow-[0_-4px_12px_rgba(0,0,0,0.65)]" viewBox="0 0 600 400" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="leftFlapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#4A0404"/>
+                                <stop offset="100%" stop-color="#2B0101"/>
+                            </linearGradient>
+                            <linearGradient id="rightFlapGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#4A0404"/>
+                                <stop offset="100%" stop-color="#2B0101"/>
+                            </linearGradient>
+                            <linearGradient id="bottomFlapGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" stop-color="#380202"/>
+                                <stop offset="100%" stop-color="#580711"/>
+                            </linearGradient>
+                            <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FBF5DF"/>
+                                <stop offset="40%" stop-color="#D4AF37"/>
+                                <stop offset="75%" stop-color="#AA771C"/>
+                                <stop offset="100%" stop-color="#F3E5AB"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Левый клапан -->
+                        <polygon points="0,0 310,205 0,400" fill="url(#leftFlapGrad)" stroke="url(#goldStroke)" stroke-width="1.5"/>
+                        <!-- Правый клапан -->
+                        <polygon points="600,0 290,205 600,400" fill="url(#rightFlapGrad)" stroke="url(#goldStroke)" stroke-width="1.5"/>
+                        <!-- Нижний клапан -->
+                        <polygon points="0,400 300,185 600,400" fill="url(#bottomFlapGrad)" stroke="url(#goldStroke)" stroke-width="2"/>
+                        <!-- Декоративная внутренняя золотая линия нижнего клапана -->
+                        <polyline points="22,400 300,202 578,400" fill="none" stroke="url(#goldStroke)" stroke-width="0.9" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+                    </svg>
+
+                    <!-- Верхний открывающийся 3D-клапан конверта -->
+                    <div class="envelope-flap absolute inset-x-0 top-0 h-[58%] pointer-events-none">
+                        <svg class="w-full h-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.75)]" viewBox="0 0 600 232" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="topFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#6B0814"/>
+                                    <stop offset="65%" stop-color="#4A0404"/>
+                                    <stop offset="100%" stop-color="#350202"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Треугольный клапан со скругленными верхними углами -->
+                            <path d="M 0,16 Q 0,0 16,0 L 584,0 Q 600,0 600,16 L 300,226 Z" fill="url(#topFlapGrad)" stroke="url(#goldStroke)" stroke-width="2.2"/>
+                            <!-- Изящная параллельная золотая окантовка -->
+                            <path d="M 18,12 L 582,12 L 300,210 Z" fill="none" stroke="url(#goldStroke)" stroke-width="1" stroke-opacity="0.65"/>
+                        </svg>
+                    </div>
+
+                    <!-- Декоративные золотые виньетки в нижних углах конверта -->
+                    <svg class="absolute bottom-3 left-3 w-12 h-12 sm:w-14 sm:h-14 text-gold-400/80 z-20 pointer-events-none transform scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+                        <path d="M6 94V24C6 14 14 6 24 6H94" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="3.5" fill="currentColor"/>
+                    </svg>
+                    <svg class="absolute bottom-3 right-3 w-12 h-12 sm:w-14 sm:h-14 text-gold-400/80 z-20 pointer-events-none transform scale-[-1]" viewBox="0 0 100 100" fill="none">
+                        <path d="M6 94V24C6 14 14 6 24 6H94" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="3.5" fill="currentColor"/>
+                    </svg>
+
+                    <!-- Центральная композиция поверх конверта: Надпись, Сургучная печать и Кнопка -->
+                    <div class="envelope-seal-group absolute inset-0 z-30 flex flex-col items-center justify-between py-5 sm:py-7 px-4 text-center pointer-events-none">
+                        
+                        <!-- Верхний заголовок на клапане -->
+                        <div class="mt-1 sm:mt-2">
+                            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold-200/85 mb-1">
+                                Личное приглашение
+                            </span>
+                            <h1 class="font-serif text-2xl sm:text-4xl font-bold gold-foil-text tracking-wide drop-shadow">
+                                Приглашение на Юбилей
+                            </h1>
+                        </div>
+
+                        <!-- Золотая сургучная печать без букв (с рельефным орнаментом) по центру стыка клапанов -->
+                        <div class="relative flex items-center justify-center my-1">
+                            <!-- Вращающийся ажурный ореол -->
+                            <svg class="w-28 h-28 sm:w-32 sm:h-32 text-gold-300/75 animate-slow-spin" viewBox="0 0 120 120" fill="none">
+                                <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+                                <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="0.75"/>
+                                <path d="M60 2L63 10L60 18L57 10L60 2Z" fill="currentColor"/>
+                                <path d="M60 102L63 110L60 118L57 110L60 102Z" fill="currentColor"/>
+                                <path d="M2 60L10 57L18 60L10 63L2 60Z" fill="currentColor"/>
+                                <path d="M102 60L110 57L118 60L110 63L102 60Z" fill="currentColor"/>
+                            </svg>
+
+                            <!-- Рельефная золотая сургучная печать с декоративным венком и звездой -->
+                            <div class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-gold-200 via-gold-400 to-gold-600 p-1 shadow-[0_10px_25px_rgba(0,0,0,0.85)] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                                <div class="w-full h-full rounded-full bg-gradient-to-br from-gold-500 to-gold-600 border-2 border-gold-100/75 flex items-center justify-center shadow-inner">
+                                    <svg class="w-12 h-12 sm:w-14 sm:h-14 text-burgundy-950 drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]" viewBox="0 0 64 64" fill="none">
+                                        <!-- Внешний тонкий декоративный ободок -->
+                                        <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+                                        <!-- Симметричный лавровый венок -->
+                                        <path d="M24 49C16 44 13 33 17 22C19 17 22 14 25 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                        <path d="M40 49C48 44 51 33 47 22C45 17 42 14 39 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                        <!-- Лепестки лавра -->
+                                        <path d="M16 38L11 35M15 30L10 26M18 22L14 17M48 38L53 35M49 30L54 26M46 22L50 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                        <!-- Центральная восьмилучевая юбилейная звезда -->
+                                        <path d="M32 16L34.8 27.2L46 30L34.8 32.8L32 44L29.2 32.8L18 30L29.2 27.2L32 16Z" fill="currentColor"/>
+                                        <circle cx="32" cy="30" r="2.2" fill="#F3E5AB"/>
+                                        <!-- Нижний узел венка -->
+                                        <path d="M27 50L32 47L37 50" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Подсказка / Кнопка открытия конверта -->
+                        <div class="mb-1 sm:mb-2">
+                            <div class="animate-pulse-gold inline-flex items-center gap-2.5 px-6 py-2.5 sm:px-7 sm:py-3 rounded-full bg-burgundy-950/90 border border-gold-400 text-gold-100 font-medium text-xs sm:text-sm tracking-wider uppercase shadow-lg group-hover:bg-gold-400/20 transition-colors">
+                                <span>Нажмите, чтобы открыть</span>
+                                <svg class="w-4 h-4 text-gold-300 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ЭКРАН 2: ОСНОВНАЯ ИНФОРМАЦИЯ О ТОРЖЕСТВЕ (ОТ ПЕРВОГО ЛИЦА ЕД. Ч.)     -->
+        <!-- ===================================================================== -->
+        <section id="screen-2" class="screen-section screen-hidden w-full max-w-2xl mx-auto">
+            <div class="gold-border-card relative rounded-2xl p-6 sm:p-10 md:p-12 overflow-hidden">
+                
+                <!-- Декоративные золотые уголки -->
+                <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-gold-400/70 rounded-tl-lg pointer-events-none"></div>
+                <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-gold-400/70 rounded-tr-lg pointer-events-none"></div>
+                <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-gold-400/70 rounded-bl-lg pointer-events-none"></div>
+                <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-gold-400/70 rounded-br-lg pointer-events-none"></div>
+
+                <!-- Заголовок и приветственный текст от первого лица единственного числа -->
+                <div class="text-center space-y-4 mb-8 sm:mb-10">
+                    <div class="inline-flex items-center justify-center gap-2 text-gold-400 text-xs tracking-[0.25em] uppercase">
+                        <span>✦</span>
+                        <span>Торжественный вечер</span>
+                        <span>✦</span>
+                    </div>
+                    
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold gold-foil-text">
+                        Дорогие родные и близкие!
+                    </h2>
+
+                    <!-- Орнаментальный разделитель -->
+                    <div class="flex items-center justify-center gap-3 py-1">
+                        <div class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold-400/60"></div>
+                        <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                        </svg>
+                        <div class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold-400/60"></div>
+                    </div>
+
+                    <p class="text-gold-100/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto font-light">
+                        С огромной радостью приглашаю Вас разделить со мной этот особенный, наполненный теплом, музыкой и искренними улыбками вечер — мой Юбилей! Буду искренне счастлива видеть вас среди почетных гостей, чтобы вместе отпраздновать эту важную дату!
+                    </p>
+<!-- Фотография -->
+<div class="flex justify-center mb-8 sm:mb-10">
+    <div class="relative p-1.5 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-400 shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
+        <div class="absolute inset-1.5 border border-burgundy-950/40 rounded-xl pointer-events-none z-10"></div>
+        <img src="portrait.jpg" alt="Фото" 
+             class="relative block w-48 sm:w-56 md:w-64 h-48 sm:h-56 md:h-64 object-cover rounded-xl">
+    </div>
+</div>
+                </div>
+
+                <!-- Карточки с деталями мероприятия -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-8 sm:mb-10">
+                    
+                    <!-- Карточка 1: Дата -->
+                    <div class="rounded-xl bg-burgundy-950/70 border border-gold-400/35 p-5 text-center flex flex-col items-center justify-center transition-all duration-300 hover:border-gold-400 hover:bg-burgundy-900/80 shadow-md">
+                        <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-3">
+                            <!-- Иконка календаря -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-400/90 mb-1">Дата проведения</span>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-100">04.01.2027</p>
+                        <p class="text-xs text-gold-200/75 mt-1">4 января 2027 года</p>
+                    </div>
+
+                    <!-- Карточка 2: Время -->
+                    <div class="rounded-xl bg-burgundy-950/70 border border-gold-400/35 p-5 text-center flex flex-col items-center justify-center transition-all duration-300 hover:border-gold-400 hover:bg-burgundy-900/80 shadow-md">
+                        <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-3">
+                            <!-- Иконка часов -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-400/90 mb-1">Начало вечера</span>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-100">17:00</p>
+                        <p class="text-xs text-gold-200/75 mt-1">Сбор гостей и фуршет</p>
+                    </div>
+
+                    <!-- Карточка 3: Место -->
+                    <div class="rounded-xl bg-burgundy-950/70 border border-gold-400/35 p-5 text-center flex flex-col items-center justify-center transition-all duration-300 hover:border-gold-400 hover:bg-burgundy-900/80 shadow-md">
+                        <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-3">
+                            <!-- Иконка локации -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-400/90 mb-1">Место проведения</span>
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-gold-100 leading-snug">Ресторан «Аврора»</p>
+                        <p class="text-xs text-gold-200/85 mt-1 font-medium">2 этаж, зал «Божественный»</p>
+                    </div>
+
+                </div>
+
+                <!-- Кнопки навигации внизу карточки -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                    <button onclick="resetAndGoToCover()" class="w-full sm:w-auto px-6 py-3 rounded-full border border-gold-400/40 text-gold-200/80 hover:text-gold-100 hover:border-gold-400 text-xs sm:text-sm uppercase tracking-wider transition-all">
+                        ← К конверту
+                    </button>
+                    <button onclick="goToScreen(3)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-burgundy-950 font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-[0_6px_20px_rgba(212,175,55,0.4)] hover:brightness-110 transition-all">
+                        <span>Далее: Обратный отсчет</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ЭКРАН 3: ОБРАТНЫЙ ОТСЧЕТ ВРЕМЕНИ ДО НАЧАЛА                            -->
+        <!-- ===================================================================== -->
+        <section id="screen-3" class="screen-section screen-hidden w-full max-w-2xl mx-auto">
+            <div class="gold-border-card relative rounded-2xl p-6 sm:p-10 md:p-12 text-center overflow-hidden">
+                
+                <!-- Декоративная арка сверху (SVG) -->
+                <svg class="w-48 sm:w-64 h-8 mx-auto text-gold-400/80 mb-3" viewBox="0 0 240 30" fill="none">
+                    <path d="M10 25C60 25 90 5 120 5C150 5 180 25 230 25" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="120" cy="5" r="3.5" fill="currentColor"/>
+                    <circle cx="75" cy="14" r="2" fill="currentColor"/>
+                    <circle cx="165" cy="14" r="2" fill="currentColor"/>
+                </svg>
+
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-400 block mb-2">
+                    04 января 2027 • 17:00
+                </span>
+
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold gold-foil-text mb-3">
+                    До начала моего торжества осталось
+                </h2>
+
+                <p class="text-gold-200/80 text-sm sm:text-base font-light max-w-md mx-auto mb-8">
+                    Ресторан «Аврора», 2 этаж, зал «Божественный»
+                </p>
+
+                <!-- Сетка таймера: Дни, Часы, Минуты, Секунды -->
+                <div id="countdownContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-xl mx-auto mb-8 sm:mb-10">
+                    
+                    <!-- Дни -->
+                    <div class="relative rounded-2xl bg-gradient-to-b from-burgundy-800/90 to-burgundy-950/95 border border-gold-400/50 p-4 sm:p-5 shadow-[0_10px_25px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center">
+                        <div class="absolute inset-1.5 border border-gold-400/20 rounded-xl pointer-events-none"></div>
+                        <span id="timer-days" class="font-serif text-4xl sm:text-5xl font-bold gold-foil-text tabular-nums">000</span>
+                        <span id="label-days" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-300/90 mt-2">Дней</span>
+                    </div>
+
+                    <!-- Часы -->
+                    <div class="relative rounded-2xl bg-gradient-to-b from-burgundy-800/90 to-burgundy-950/95 border border-gold-400/50 p-4 sm:p-5 shadow-[0_10px_25px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center">
+                        <div class="absolute inset-1.5 border border-gold-400/20 rounded-xl pointer-events-none"></div>
+                        <span id="timer-hours" class="font-serif text-4xl sm:text-5xl font-bold gold-foil-text tabular-nums">00</span>
+                        <span id="label-hours" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-300/90 mt-2">Часов</span>
+                    </div>
+
+                    <!-- Минуты -->
+                    <div class="relative rounded-2xl bg-gradient-to-b from-burgundy-800/90 to-burgundy-950/95 border border-gold-400/50 p-4 sm:p-5 shadow-[0_10px_25px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center">
+                        <div class="absolute inset-1.5 border border-gold-400/20 rounded-xl pointer-events-none"></div>
+                        <span id="timer-minutes" class="font-serif text-4xl sm:text-5xl font-bold gold-foil-text tabular-nums">00</span>
+                        <span id="label-minutes" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-300/90 mt-2">Минут</span>
+                    </div>
+
+                    <!-- Секунды -->
+                    <div class="relative rounded-2xl bg-gradient-to-b from-burgundy-800/90 to-burgundy-950/95 border border-gold-400/50 p-4 sm:p-5 shadow-[0_10px_25px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center">
+                        <div class="absolute inset-1.5 border border-gold-400/20 rounded-xl pointer-events-none"></div>
+                        <span id="timer-seconds" class="font-serif text-4xl sm:text-5xl font-bold gold-foil-text tabular-nums">00</span>
+                        <span id="label-seconds" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-300/90 mt-2">Секунд</span>
+                    </div>
+
+                </div>
+
+                <!-- Сообщение, если праздник уже наступил -->
+                <div id="celebrationMessage" class="hidden mb-8 p-4 rounded-xl bg-gold-400/15 border border-gold-400 text-gold-100 font-serif text-2xl">
+                    Праздник уже начался! С нетерпением жду вас в зале «Божественный»!
+                </div>
+
+                <!-- Декоративный разделитель и финальная фраза от первого лица -->
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center justify-center gap-3">
+                        <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold-400/60"></span>
+                        <span class="text-gold-400 text-sm">❖</span>
+                        <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold-400/60"></span>
+                    </div>
+                    <p class="font-serif italic text-xl sm:text-2xl text-gold-100">
+                        «Буду счастлива видеть вас на моем празднике!»
+                    </p>
+                </div>
+
+                <!-- Кнопки навигации -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <button onclick="goToScreen(2)" class="w-full sm:w-auto px-6 py-3 rounded-full border border-gold-400/50 text-gold-200 hover:text-gold-100 hover:border-gold-400 text-xs sm:text-sm uppercase tracking-wider transition-all">
+                        ← Детали вечера
+                    </button>
+                    <button onclick="resetAndGoToCover()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-burgundy-800/80 border border-gold-400/30 text-gold-300/90 hover:text-gold-100 hover:border-gold-400 text-xs sm:text-sm uppercase tracking-wider transition-all">
+                        Открыть конверт заново
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Деликатный футер -->
+    <footer class="relative z-10 text-center py-4 px-4 text-gold-400/50 text-xs tracking-widest uppercase">
+        Юбилейный вечер • 04.01.2027
+    </footer>
+
+    <!-- Логика интерактивности, 3D-анимации конверта, таймера и золотых частиц -->
+    <script>
+        // =========================================================================
+        // 1. УПРАВЛЕНИЕ ЭКРАНАМИ И 3D-АНИМАЦИЕЙ ОТКРЫТИЯ КОНВЕРТА
+        // =========================================================================
+        let currentScreen = 1;
+        let isOpening = false;
+
+        // Обработка нажатия на закрытый конверт (Экран 1)
+        function openInvitation() {
+            if (isOpening) return;
+            isOpening = true;
+
+            const envelope = document.getElementById('invitationEnvelope');
+            const flash = document.getElementById('goldFlashOverlay');
+
+            // 1. Запускаем 3D-открытие верхнего клапана и выдвижение карточки
+            envelope.classList.add('envelope-opened');
+
+            // 2. Всплеск золотых искр на canvas
+            spawnBurstParticles();
+
+            // 3. Золотая вспышка в момент, когда карточка полностью выдвинулась
+            setTimeout(() => {
+                flash.classList.remove('gold-flash-active');
+                void flash.offsetWidth;
+                flash.classList.add('gold-flash-active');
+            }, 950);
+
+            // 4. Плавный переход на второй экран с основной информацией
+            setTimeout(() => {
+                goToScreen(2);
+                const topNav = document.getElementById('topNav');
+                topNav.classList.remove('opacity-0', 'pointer-events-none');
+                topNav.classList.add('opacity-100', 'pointer-events-auto');
+
+                // Возвращаем конверт в закрытое состояние после смены экрана
+                setTimeout(() => {
+                    envelope.classList.remove('envelope-opened');
+                    isOpening = false;
+                }, 650);
+            }, 1450);
+        }
+
+        // Поддержка открытия с клавиатуры (Enter / Space)
+        document.getElementById('invitationEnvelope').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openInvitation();
+            }
+        });
+
+        // Переключение между экранами 1, 2 и 3
+        function goToScreen(screenNumber) {
+            currentScreen = screenNumber;
+
+            for (let i = 1; i <= 3; i++) {
+                const section = document.getElementById(`screen-${i}`);
+                const navBtn = document.getElementById(`nav-btn-${i}`);
+
+                if (i === screenNumber) {
+                    section.classList.remove('screen-hidden');
+                    section.classList.add('screen-active');
+                    if (navBtn) {
+                        navBtn.classList.add('bg-gold-400/20', 'text-gold-100', 'border', 'border-gold-400/40');
+                        navBtn.classList.remove('text-gold-200/70');
+                    }
+                } else {
+                    section.classList.remove('screen-active');
+                    section.classList.add('screen-hidden');
+                    if (navBtn) {
+                        navBtn.classList.remove('bg-gold-400/20', 'text-gold-100', 'border', 'border-gold-400/40');
+                        navBtn.classList.add('text-gold-200/70');
+                    }
+                }
+            }
+
+            // Плавный скролл наверх на мобильных устройствах
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Возврат к закрытому конверту
+        function resetAndGoToCover() {
+            const envelope = document.getElementById('invitationEnvelope');
+            envelope.classList.remove('envelope-opened');
+            isOpening = false;
+
+            const topNav = document.getElementById('topNav');
+            topNav.classList.add('opacity-0', 'pointer-events-none');
+            topNav.classList.remove('opacity-100', 'pointer-events-auto');
+            goToScreen(1);
+        }
+
+        // =========================================================================
+        // 2. ЖИВОЙ ТАЙМЕР ОБРАТНОГО ОТСЧЕТА ДО 04.01.2027 17:00
+        // =========================================================================
+        const targetDate = new Date('2027-01-04T17:00:00').getTime();
+
+        // Функция правильного склонения русских числительных
+        function getDeclension(number, titles) {
+            const cases = [2, 0, 1, 1, 1, 2];
+            return titles[(number % 100 > 4 && number % 100 < 20) ? 2 : cases[(number % 10 < 5) ? number % 10 : 5]];
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('timer-days').textContent = '00';
+                document.getElementById('timer-hours').textContent = '00';
+                document.getElementById('timer-minutes').textContent = '00';
+                document.getElementById('timer-seconds').textContent = '00';
+                document.getElementById('celebrationMessage').classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('timer-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('timer-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('timer-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('timer-seconds').textContent = String(seconds).padStart(2, '0');
+
+            document.getElementById('label-days').textContent = getDeclension(days, ['День', 'Дня', 'Дней']);
+            document.getElementById('label-hours').textContent = getDeclension(hours, ['Час', 'Часа', 'Часов']);
+            document.getElementById('label-minutes').textContent = getDeclension(minutes, ['Минута', 'Минуты', 'Минут']);
+            document.getElementById('label-seconds').textContent = getDeclension(seconds, ['Секунда', 'Секунды', 'Секунд']);
+        }
+
+        // Запуск таймера каждую секунду
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // =========================================================================
+        // 3. АНИМАЦИЯ ПЛАВАЮЩИХ ЗОЛОТЫХ ИСКР НА ФОНЕ (CANVAS)
+        // =========================================================================
+        const canvas = document.getElementById('sparkleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class GoldSparkle {
+            constructor(isBurst = false) {
+                this.reset(isBurst);
+            }
+
+            reset(isBurst = false) {
+                if (isBurst) {
+                    this.x = width / 2 + (Math.random() - 0.5) * 120;
+                    this.y = height / 2 + (Math.random() - 0.5) * 120;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 4 + 1.5;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.life = 1;
+                    this.decay = Math.random() * 0.015 + 0.008;
+                    this.size = Math.random() * 3 + 1.5;
+                    this.isBurst = true;
+                } else {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.35;
+                    this.vy = -Math.random() * 0.45 - 0.15;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.alpha = Math.random() * 0.6 + 0.2;
+                    this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+                    this.twinklePhase = Math.random() * Math.PI * 2;
+                    this.isBurst = false;
+                }
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.isBurst) {
+                    this.life -= this.decay;
+                    this.vx *= 0.97;
+                    this.vy *= 0.97;
+                } else {
+                    this.twinklePhase += this.twinkleSpeed;
+                    if (this.y < -10) this.y = height + 10;
+                    if (this.x < -10) this.x = width + 10;
+                    if (this.x > width + 10) this.x = -10;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                let currentAlpha = this.isBurst 
+                    ? Math.max(0, this.life) 
+                    : this.alpha * (0.6 + 0.4 * Math.sin(this.twinklePhase));
+
+                const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2.2);
+                gradient.addColorStop(0, `rgba(251, 245, 223, ${currentAlpha})`);
+                gradient.addColorStop(0.5, `rgba(212, 175, 55, ${currentAlpha * 0.8})`);
+                gradient.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Создаем фоновые частицы
+        const particleCount = window.innerWidth < 640 ? 45 : 80;
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new GoldSparkle(false));
+        }
+
+        // Всплеск искр при открытии открытки
+        function spawnBurstParticles() {
+            for (let i = 0; i < 45; i++) {
+                particles.push(new GoldSparkle(true));
+            }
+        }
+
+        function animateSparkles() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+
+                if (p.isBurst && p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateSparkles);
+        }
+
+        // Запуск анимации после загрузки страницы
+        window.onload = function () {
+            animateSparkles();
+        };
+    </script>
+</body>
+</html>
